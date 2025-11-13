@@ -1,5 +1,7 @@
 import { Pool, QueryResultRow } from 'pg';
-import { getEnv } from '../config/env.js';
+import { getEnv, loadEnv } from '../config/env.js';
+
+loadEnv();
 
 const connectionString = getEnv('DATABASE_URL');
 

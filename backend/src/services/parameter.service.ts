@@ -237,13 +237,19 @@ export class ParameterService {
   }
 
   async getOptions(parameterId: number): Promise<ParameterOption[]> {
-    const result = await pool.query<ParameterOption>(
-      `SELECT * FROM parameter_options
-       WHERE parameter_id = $1 AND is_active = TRUE
-       ORDER BY sort_order ASC, id ASC`,
-      [parameterId]
-    );
-    return result.rows;
+    const client = await pool.connect();
+    try {
+      await fetchParameterOrThrow(client, parameterId);
+      const result = await client.query<ParameterOption>(
+        `SELECT * FROM parameter_options
+         WHERE parameter_id = $1 AND is_active = TRUE
+         ORDER BY sort_order ASC, id ASC`,
+        [parameterId]
+      );
+      return result.rows;
+    } finally {
+      client.release();
+    }
   }
 
   async getOptionsBySlug(slug: string): Promise<ParameterOption[]> {
