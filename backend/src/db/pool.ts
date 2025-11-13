@@ -1,4 +1,4 @@
-import { Pool } from 'pg';
+import { Pool, QueryResultRow } from 'pg';
 import { getEnv } from '../config/env.js';
 
 const connectionString = getEnv('DATABASE_URL');
@@ -10,11 +10,14 @@ export const pool = new Pool({
   connectionTimeoutMillis: 5_000,
 });
 
-pool.on('error', (err) => {
+pool.on('error', (err: Error) => {
   console.error('Unexpected database error', err);
 });
 
-export const query = async <T>(text: string, params: unknown[] = []): Promise<T[]> => {
+export const query = async <T extends QueryResultRow>(
+  text: string,
+  params: unknown[] = []
+): Promise<T[]> => {
   const result = await pool.query<T>(text, params);
   return result.rows;
 };

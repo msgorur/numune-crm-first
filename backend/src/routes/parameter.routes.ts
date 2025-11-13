@@ -3,15 +3,22 @@ import { parameterController } from '../controllers/parameter.controller.js';
 
 const router = Router();
 
-router.get('/', (req, res) => parameterController.list(req, res));
-router.post('/', (req, res) => parameterController.create(req, res));
-router.get('/:id', (req, res) => parameterController.getById(req, res));
-router.put('/:id', (req, res) => parameterController.update(req, res));
-router.delete('/:id', (req, res) => parameterController.delete(req, res));
+router.get('/', (req, res, next) => parameterController.list(req, res, next));
+router.get('/slug/:slug/options', (req, res, next) =>
+  parameterController.listOptionsBySlug(req, res, next)
+);
+router.get('/:id', (req, res, next) => parameterController.getById(req, res, next));
+router.post('/', (req, res, next) => parameterController.create(req, res, next));
+router.put('/:id', (req, res, next) => parameterController.update(req, res, next));
+router.delete('/:id', (req, res, next) => parameterController.delete(req, res, next));
 
-router.get('/:slug/options', (req, res) => parameterController.listOptions(req, res));
-router.post('/:id/options', (req, res) => parameterController.createOption(req, res));
-router.put('/options/:optionId', (req, res) => parameterController.updateOption(req, res));
-router.delete('/options/:optionId', (req, res) => parameterController.deleteOption(req, res));
+router.get('/:id/options', (req, res, next) => parameterController.listOptions(req, res, next));
+router.post('/:id/options', (req, res, next) => parameterController.createOption(req, res, next));
+router.put('/:id/options/:optionId', (req, res, next) =>
+  parameterController.updateOption(req, res, next)
+);
+router.delete('/:id/options/:optionId', (req, res, next) =>
+  parameterController.deleteOption(req, res, next)
+);
 
 export default router;
